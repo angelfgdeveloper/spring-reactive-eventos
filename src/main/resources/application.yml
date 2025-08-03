@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: eventos
+
+  profiles:
+    default: dev
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/master.xml
+    url: jdbc:postgresql://localhost:5435/eventos_db
+    user: user
+    password: 123456789
+    driver-class-name: org.postgresql.Driver
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5435/eventos_db
+    username: user
+    password: 123456789
+    properties:
+      schema: public
+
+server:
+  port: 8080
